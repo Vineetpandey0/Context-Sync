@@ -2,6 +2,7 @@
 
 
 ![Chrome Extension](https://img.shields.io/badge/Platform-Chrome%20Extension-blue)
+![Firefox Extension](https://img.shields.io/badge/Platform-Firefox%20Extension-orange)
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-green)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 ![Status](https://img.shields.io/badge/Status-Active-success)
@@ -79,7 +80,7 @@ This is the problem **Context Sync** was built to solve.
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Context Sync** is a Chrome extension that:
+**Context Sync** is a browser extension for Chrome and Firefox that:
 
 1. **Silently watches** your conversations on Claude, ChatGPT, Gemini, and DeepSeek using DOM observers
 2. **Automatically saves** every message as you chat — no manual action needed
@@ -226,6 +227,16 @@ Click **"Load unpacked"** and select the folder containing `manifest.json`.
 ### Step 5 — Verify installation
 
 You should see the 🦞 lobster icon appear in your Chrome toolbar. If it's hidden, click the puzzle piece icon and pin it.
+
+### Firefox
+
+The same extension directory also works in Firefox 121+:
+
+1. Open `about:debugging#/runtime/this-firefox`
+2. Click **Load Temporary Add-on…**
+3. Select `manifest.json` from this folder
+
+For local development you can also run `npx web-ext run`, and for a permanent install submit a packaged build to [addons.mozilla.org](https://addons.mozilla.org/).
 
 ---
 
@@ -504,6 +515,10 @@ Context-Sync/
 
 ## 🗺️ Roadmap
 
+### v1.2.2 — Firefox Support
+- [x] Firefox MV3 support via dual `background.scripts` + `background.service_worker` entries
+- [x] Gecko add-on metadata (`browser_specific_settings`) and data-collection declaration
+
 ### v1.2.0 — Coming Soon
 - [ ] Storage size indicator in popup stats bar
 - [ ] Visual compression ratio stats (e.g. "48k → 6k tokens, 87% reduction")
@@ -523,7 +538,6 @@ Context-Sync/
 ### v2.0.0 — Future Vision
 - [ ] Universal "Context Capsule" standard readable by all major LLMs
 - [ ] Cross-device sync via optional encrypted cloud backup
-- [ ] Firefox support (MV2/MV3 port)
 - [ ] Context analytics dashboard
 
 ---
@@ -535,7 +549,7 @@ Pull requests are welcome! Here's how to get started:
 1. Fork the repository
 2. Create a feature branch: `git checkout -b feature/my-feature`
 3. Make your changes
-4. Test by loading the unpacked extension in Chrome
+4. Test by loading the unpacked extension in Chrome and Firefox
 5. Commit: `git commit -m 'Add: my feature'`
 6. Push: `git push origin feature/my-feature`
 7. Open a Pull Request
@@ -544,7 +558,6 @@ Pull requests are welcome! Here's how to get started:
 
 - **DOM selector resilience** — all four AI sites update their DOM; hardening selectors and adding fallbacks is ongoing
 - **Compression heuristics** — better sentence scoring for explanation messages
-- **Firefox port** — MV3 APIs; a Firefox-compatible port would help many users
 - **Local NLP** — a browser-native compression pipeline with zero external API calls
 - **New platforms** — Perplexity, Mistral, Grok, or any major AI chat interface
 

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Context Sync",
-  "version": "1.2.0",
+  "version": "1.2.2",
   "description": "Automatically save and restore Claude.ai conversation context. Send context to Gemini, ChatGPT, or DeepSeek.",
 
   "permissions": [
@@ -20,7 +20,17 @@
   ],
 
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "background.js",
+    "scripts": ["background.js"]
+  },
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "context-sync@local.dev",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
   },
 
   "content_scripts": [
